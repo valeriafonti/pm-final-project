@@ -8,6 +8,8 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 ## Deliverables at a glance
 
+
+
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
 | 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
