@@ -6,33 +6,31 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
-
-_One line on why you picked it._
+RouteLogic Velocity
 
 ## 2. The strategic crisis
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will…
+In 12 months, RouteLogic could lose customers to simpler tools. Its advanced features may still be useful, but fewer people may rely on it for daily work.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to…
+Fleet coordinators may use spreadsheets, phone calls, or a simpler competitor to track deliveries and respond to delays faster.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must solve [business risk] by addressing [user pain]…
+RouteLogic risks losing customers and market share to simpler competitors because its complex platform slows down fleet coordinators when they need to track deliveries and respond to problems quickly.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **[who]**, we will **[value]** because **[urgent why]**.
+RouteLogic Velocity will help fleet coordinators manage deliveries faster by putting everyday tasks first, while keeping advanced features available when needed. It is urgent because usage is falling and the largest customer is already testing a simpler competitor.
 
 ## 6. Cold-read self-review
 
