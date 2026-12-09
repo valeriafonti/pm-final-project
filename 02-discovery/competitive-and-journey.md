@@ -6,11 +6,11 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+- **Role, who are you solving for?:** Diego is a delivery driver who delivers packages and updates each stop's status.
+- **Goal, what is this user ultimately trying to achieve?:** Diego wants to complete deliveries and update his dispatcher quickly.
+- **Friction, the main barrier (moment of misery) stopping them:** At a doorstep in the rain, holding a package, Diego must go through three screens to mark a stop delivered, so he texts his dispatcher instead.
+- **External tools the user is forced to use:** Text messages to his dispatcher.
+- **The process, the 3–5 manual steps they take:** Diego delivers the package, opens his messaging app, texts the dispatcher that the stop is complete, and continues his route. These steps are likely; the research confirms only that he texts the dispatcher.
+- **Core frustration, where the process feels most "broken":** At the doorstep, in the rain and holding a package, Diego has to go through three screens to mark the delivery complete.
+- **The evidence, a quote or behavior from the research:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." ([UXR-01](../RouteLogic%20-%20UXR%20Notes%20%26%20Bugs.md#L3))
+- **Journey map, a shareable link or the map file you committed:** [Future-state journey map](journey-map.html)
