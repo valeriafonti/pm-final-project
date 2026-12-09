@@ -1,17 +1,30 @@
-# Hypothesis & Success Metrics
+# Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md` — part of your submission.
-> Do the lab in the **Module 3 · Exercise Guide** (linked from the Module 3 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
+## Pre-work · Hypothesis check
+- **Role , who you are solving for (from M2):** Diego is a delivery driver who delivers packages and updates each stop's status.
+- **Goal , what this user is ultimately trying to achieve:** Diego wants to complete deliveries and update his dispatcher quickly.
+- **Friction / moment of misery , the specific pain blocking their goal:** At a doorstep in the rain, holding a package, Diego must go through three screens to mark a stop delivered, so he texts his dispatcher instead.
+- **Current workaround , the external tool or manual process they rely on (M2):** Text messages to his dispatcher.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** RouteLogic risks losing customers to simpler competitors because drivers and dispatchers struggle with slow, unreliable daily tasks, forcing them to rely on texts, calls and paper to keep deliveries moving.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** RouteLogic Velocity will help fleet coordinators manage deliveries faster by putting everyday tasks first, while keeping advanced features available when needed. It is urgent because usage is falling and the largest customer is already testing a simpler competitor.
 
-## Finalized product hypothesis
+## Read your data snapshots
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** This data supports the broader concern about feature overload, but it does not confirm Diego’s specific frustration: needing three screens to mark a delivery. The data doesn’t measure that task or show that unused tools cause the friction.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Partly. The workflow data supports the broader finding that RouteLogic’s digital workflows are slow: the report says 69% of coordinators abandon the workflow after route assignment, and compliance checks take 14.6 minutes versus a 3-minute benchmark.
+But it doesn’t directly explain Diego’s M2 workaround. This data is about coordinators and doesn’t measure marking a delivery, the three-screen task, or Diego texting his dispatcher. It supports the general concern about friction, not that specific workaround.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** The closest cell is Drivers × Core Dispatch: 4.3/5, since Diego’s delivery updates are part of his core workflow. But it’s a strong score, and the heatmap has no specific “Mark Delivered” measure, so it doesn’t directly confirm his three-screen frustration.
+The NPS trend does support urgency: it fell from +18 to −12, a 30-point drop. Alongside the reported 31 minutes lost daily to workarounds, this strengthens the case for addressing frontline friction in the M1 Problem Hook.
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
-## Success metrics
-
-| Metric | Type | Target | Why it matters |
-|---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+## Step 3 · Craft your hypothesis
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead.
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Drivers use Live Dispatch Board (88%) and Route Optimizer (72%) far more than Shift Scheduling (15%), AI Predictive ETAs (11%), or Financial Reporting (3%). Driver CSAT is 4.3/5 for Core Dispatch. This supports the gap between core and less-used features, but does not directly measure the three-screen “Mark Delivered” task.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Diego is a delivery driver who wants to complete deliveries and update his dispatcher quickly. At a doorstep, often in the rain and with a package in one hand, he must navigate three screens to mark a stop delivered, so he texts his dispatcher instead.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Drivers must navigate several screens to record a completed delivery, making a routine task slow and encouraging them to use text messages instead.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** More drivers record completed stops in RouteLogic instead of texting dispatch, strengthening frontline adoption and reducing customer churn risk.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Median time to complete “Mark Delivered,” with a proposed target of at least a 50% reduction from the pre-pilot baseline; also track the share of stops completed in RouteLogic.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Driver Core Dispatch CSAT stays at or above its 4.3/5 baseline, and crash-free route completion does not fall below the pre-pilot baseline.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Run a 4-week pilot against a pre-pilot baseline. Proceed to scale if median “Mark Delivered” time falls by at least 50% and neither guardrail declines.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on Diego's interview describing the three-screen delivery task and M3 data showing 88% driver adoption of Live Dispatch Board, 72% adoption of Route Optimizer, and 4.3/5 Core Dispatch CSAT, plus coordinators losing an average of 31 minutes daily to manual workarounds (a broader measure that does not directly track Diego's task), I believe that simplifying “Mark Delivered” for Diego, a delivery driver, will increase in-app delivery updates and reduce texting dispatch, as measured by a 50% reduction in median completion time. I will protect Driver Core Dispatch CSAT (at or above 4.3/5) and crash-free route completion, and will make a go/no-go decision after a 4-week pilot.
