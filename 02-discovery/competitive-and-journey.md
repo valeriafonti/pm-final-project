@@ -12,5 +12,5 @@
 - **External tools the user is forced to use:** Text messages to his dispatcher.
 - **The process, the 3–5 manual steps they take:** Diego delivers the package, opens his messaging app, texts the dispatcher that the stop is complete, and continues his route. These steps are likely; the research confirms only that he texts the dispatcher.
 - **Core frustration, where the process feels most "broken":** At the doorstep, in the rain and holding a package, Diego has to go through three screens to mark the delivery complete.
-- **The evidence, a quote or behavior from the research:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." ([UXR-01](../RouteLogic%20-%20UXR%20Notes%20%26%20Bugs.md#L3))
+- **The evidence, a quote or behavior from the research:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."
 - **Journey map, a shareable link or the map file you committed:** [Future-state journey map](journey-map.html)
