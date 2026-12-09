@@ -24,7 +24,7 @@ Fleet coordinators may use spreadsheets, phone calls, or a simpler competitor to
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-RouteLogic risks losing customers and market share to simpler competitors because its complex platform slows down fleet coordinators when they need to track deliveries and respond to problems quickly.
+RouteLogic risks losing customers to simpler competitors because drivers and dispatchers struggle with slow, unreliable daily tasks, forcing them to rely on texts, calls and paper to keep deliveries moving.
 
 ## 5. Value proposition
 
