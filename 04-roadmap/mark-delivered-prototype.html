@@ -103,11 +103,6 @@
     .success-icon { width: 68px; height: 68px; border-radius: 50%; background: var(--green-pale); color: var(--green); display: grid; place-items: center; margin: 30px 0 20px; font-size: 32px; }
     .confirm-body h2 { font-family: Georgia, serif; font-size: 31px; font-weight: 400; margin: 0 0 7px; }
     .confirm-stop { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
-    .status-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .status-card-label span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; }
-    .status-card-label strong { font-size: 14px; }
-    .status-pill { background: var(--amber-pale); color: #7a4b11; border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
-    .status-pill.synced { background: var(--green-pale); color: var(--green-dark); }
     .confirm-actions { margin-top: auto; display: grid; gap: 8px; }
     .secondary-button { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 750; }
     .undo-button { border: 0; background: transparent; color: var(--green); min-height: 38px; cursor: pointer; font-size: 12px; }
@@ -189,7 +184,7 @@
                 <h2 id="detailStopName">Oak Street Market</h2>
                 <p class="stop-detail-address" id="detailStopAddress">1840 Oak Street</p>
                 <div class="stop-meta">
-                  <div class="meta-item"><span>Status</span><strong id="detailStatus">Pending</strong></div>
+                  <div class="meta-item"><span>Status</span><strong id="detailStatus">Awaiting delivery</strong></div>
                   <div class="meta-item"><span>Window</span><strong id="detailWindow">10:15–10:30</strong></div>
                 </div>
               </div>
@@ -209,14 +204,9 @@
               <div class="success-icon" aria-hidden="true">✓</div>
               <h2>Delivered</h2>
               <p class="confirm-stop" id="confirmStop">Oak Street Market · 1840 Oak Street</p>
-              <div class="status-card">
-                <div class="status-card-label"><span>Dispatch status</span><strong id="syncStatusText">Pending</strong></div>
-                <span class="status-pill" id="syncStatusPill">Pending</span>
-              </div>
               <div class="confirm-actions">
-                <button class="secondary-button" id="syncButton" type="button">Sync update</button>
+                <button class="primary-button" id="nextStopButton" type="button">Return to route</button>
                 <button class="undo-button" id="undoButton" type="button">Undo delivery</button>
-                <button class="secondary-button" id="nextStopButton" type="button">Return to route</button>
               </div>
             </main>
           </div>
@@ -256,7 +246,6 @@
     let activeStopId = 2;
     let connectionOn = true;
     let taskStart = null;
-    let syncTimer = null;
     let duplicateGuard = false;
 
     const routeScreen = document.querySelector("#routeScreen");
@@ -323,7 +312,7 @@
       document.querySelector("#detailStopNumber").textContent = `Stop ${stop.id}`;
       document.querySelector("#detailStopName").textContent = stop.name;
       document.querySelector("#detailStopAddress").textContent = stop.address;
-      document.querySelector("#detailStatus").textContent = "Pending delivery";
+      document.querySelector("#detailStatus").textContent = "Awaiting delivery";
       document.querySelector("#detailWindow").textContent = stop.window;
       document.querySelector("#statusCallout").className = "status-callout";
       document.querySelector("#markDeliveredButton").disabled = false;
@@ -343,37 +332,9 @@
       document.querySelector("#taskTimeMetric").textContent = `${elapsed} ms`;
       document.querySelector("#confirmStop").textContent = `${stop.name} · ${stop.address}`;
 
-      const synced = connectionOn;
-      setSyncState(synced ? "Synced" : "Pending");
       renderStops();
       showScreen(successScreen);
       addEvent(`<strong>Delivered</strong> · ${stop.name} · ${elapsed} ms`);
-
-      if (synced) {
-        clearTimeout(syncTimer);
-        syncTimer = setTimeout(() => setSyncState("Synced"), 800);
-      }
-    }
-
-    function setSyncState(state) {
-      const text = document.querySelector("#syncStatusText");
-      const pill = document.querySelector("#syncStatusPill");
-      const syncButton = document.querySelector("#syncButton");
-      text.textContent = state;
-      pill.textContent = state;
-      pill.classList.toggle("synced", state === "Synced");
-      syncButton.disabled = state === "Synced";
-      syncButton.textContent = state === "Synced" ? "Synced" : "Sync update";
-    }
-
-    function syncUpdate() {
-      if (!connectionOn) {
-        setSyncState("Pending");
-        addEvent("<strong>Sync blocked</strong> · Connection is offline");
-        return;
-      }
-      setSyncState("Synced");
-      addEvent("<strong>Synced</strong> · Delivery update sent");
     }
 
     function undoDelivery() {
@@ -384,7 +345,7 @@
       renderStops();
       document.querySelector("#taskTimeMetric").textContent = "—";
       showScreen(stopScreen);
-      document.querySelector("#detailStatus").textContent = "Pending delivery";
+      document.querySelector("#detailStatus").textContent = "Awaiting delivery";
       document.querySelector("#statusCallout").textContent = "Delivery reverted. The stop is active again.";
       document.querySelector("#statusCallout").className = "status-callout visible";
       addEvent(`<strong>Undo</strong> · ${stop.name} returned to active`);
@@ -393,7 +354,6 @@
     document.querySelector("#openStopButton").addEventListener("click", openActiveStop);
     document.querySelector("#backToRoute").addEventListener("click", () => showScreen(routeScreen));
     document.querySelector("#markDeliveredButton").addEventListener("click", markDelivered);
-    document.querySelector("#syncButton").addEventListener("click", syncUpdate);
     document.querySelector("#undoButton").addEventListener("click", undoDelivery);
     document.querySelector("#nextStopButton").addEventListener("click", () => showScreen(routeScreen));
 
