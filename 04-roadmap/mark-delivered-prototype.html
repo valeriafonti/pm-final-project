@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a35">
+  <title>One-tap Mark Delivered Prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332f;
+      --muted: #687771;
+      --paper: #eef3ef;
+      --surface: #ffffff;
+      --line: #d5dfd8;
+      --green: #287258;
+      --green-dark: #1d5944;
+      --green-pale: #e3f1e8;
+      --amber: #a8621d;
+      --amber-pale: #fff2d9;
+      --red: #a74643;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(24,51,47,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24,51,47,.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 28px 28px 36px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 32px; height: 32px; border: 2px solid var(--ink); border-radius: 7px; position: relative; }
+    .brand-mark::after { content: ""; position: absolute; width: 14px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); left: 7px; top: 9px; }
+    .brand-name { font-size: 14px; font-weight: 800; }
+    .pilot-controls { display: flex; align-items: center; gap: 8px; }
+    .connection-control {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 7px 11px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .connection-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .connection-control.offline .connection-dot { background: var(--amber); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr); gap: 18px; align-items: stretch; }
+    .phone-column { display: grid; place-items: center; }
+    .phone { width: 390px; max-width: 100%; height: 720px; max-height: calc(100vh - 100px); min-height: 620px; background: #f8faf8; border: 7px solid #17332f; border-radius: 31px; overflow: hidden; box-shadow: 0 24px 70px rgba(24,51,47,.16); }
+    .screen { height: 100%; display: none; flex-direction: column; }
+    .screen.active { display: flex; }
+    .app-header { min-height: 72px; padding: 17px 18px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .app-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .eyebrow { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 3px; }
+    .app-title { font-family: Georgia, serif; font-size: 24px; font-weight: 400; margin: 0; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--green-pale); color: var(--green-dark); display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+    .route-body { flex: 1; overflow: auto; padding: 14px 14px 96px; }
+    .route-summary { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; margin-bottom: 12px; }
+    .summary-item { padding: 10px 8px; text-align: center; border-right: 1px solid var(--line); }
+    .summary-item:last-child { border-right: 0; }
+    .summary-item strong { display: block; font-size: 16px; }
+    .summary-item span { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    .stop-list { display: grid; gap: 8px; }
+    .stop-card { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 10px; display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; color: var(--ink); text-align: left; cursor: pointer; }
+    .stop-card.active { border: 2px solid var(--green); padding: 11px 9px; background: #f4faf6; }
+    .stop-card.delivered { opacity: .72; }
+    .stop-number { width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+    .stop-card.delivered .stop-number { background: var(--green); color: white; border-color: var(--green); }
+    .stop-name { font-size: 13px; font-weight: 800; display: block; }
+    .stop-address { color: var(--muted); font-size: 11px; margin-top: 2px; display: block; }
+    .stop-status { font-size: 10px; color: var(--amber); font-weight: 800; }
+    .stop-status.delivered { color: var(--green); }
+    .bottom-action { position: relative; margin-top: -84px; padding: 12px 14px 18px; background: linear-gradient(transparent, #f8faf8 18px); }
+    .primary-button { width: 100%; min-height: 62px; border: 0; border-radius: 8px; background: var(--green); color: white; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(40,114,88,.18); }
+    .primary-button:hover { background: var(--green-dark); }
+    .primary-button:disabled { background: #aab8b1; box-shadow: none; cursor: not-allowed; }
+    .active-stop { flex: 1; padding: 18px; display: flex; flex-direction: column; }
+    .back-button { border: 0; background: transparent; color: var(--green); font-size: 12px; padding: 4px 0 12px; cursor: pointer; text-align: left; }
+    .stop-detail { flex: 1; }
+    .stop-detail h2 { font-family: Georgia, serif; font-size: 27px; line-height: 1.12; font-weight: 400; margin: 8px 0 7px; }
+    .stop-detail-address { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    .stop-meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 20px; }
+    .meta-item { padding: 12px 0; }
+    .meta-item + .meta-item { border-left: 1px solid var(--line); padding-left: 14px; }
+    .meta-item span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    .meta-item strong { display: block; font-size: 13px; margin-top: 3px; }
+    .deliver-action-area { margin-top: auto; }
+    .status-callout { min-height: 38px; border-radius: 6px; padding: 9px 10px; background: var(--green-pale); color: var(--green-dark); font-size: 12px; margin-bottom: 10px; display: none; }
+    .status-callout.visible { display: block; }
+    .confirm-body { flex: 1; padding: 24px 18px 18px; display: flex; flex-direction: column; }
+    .success-icon { width: 68px; height: 68px; border-radius: 50%; background: var(--green-pale); color: var(--green); display: grid; place-items: center; margin: 30px 0 20px; font-size: 32px; }
+    .confirm-body h2 { font-family: Georgia, serif; font-size: 31px; font-weight: 400; margin: 0 0 7px; }
+    .confirm-stop { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    .status-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .status-card-label span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    .status-card-label strong { font-size: 14px; }
+    .status-pill { background: var(--amber-pale); color: #7a4b11; border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
+    .status-pill.synced { background: var(--green-pale); color: var(--green-dark); }
+    .confirm-actions { margin-top: auto; display: grid; gap: 8px; }
+    .secondary-button { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 750; }
+    .undo-button { border: 0; background: transparent; color: var(--green); min-height: 38px; cursor: pointer; font-size: 12px; }
+
+    .details-panel { min-height: 720px; background: rgba(255,255,255,.68); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .details-panel h2 { font-family: Georgia, serif; font-size: 26px; font-weight: 400; margin: 4px 0 8px; }
+    .details-intro { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 12px; }
+    .metric span { color: var(--muted); display: block; font-size: 10px; text-transform: uppercase; }
+    .metric strong { display: block; font-size: 20px; margin-top: 3px; }
+    .pilot-log { border-top: 1px solid var(--line); padding-top: 14px; }
+    .pilot-log h3 { font-size: 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+    .event-log { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+    .event-log li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 9px; color: var(--muted); font-size: 11px; }
+    .event-log li strong { color: var(--ink); }
+    .progress-track { height: 5px; background: #dde5df; border-radius: 99px; overflow: hidden; margin-top: 16px; }
+    .progress-track span { height: 100%; width: 0; display: block; background: var(--green); transition: width .25s ease; }
+
+    @media (max-width: 900px) {
+      .shell { padding: 18px 12px 28px; }
+      .topbar { margin-bottom: 12px; }
+      .workspace { grid-template-columns: 1fr; }
+      .details-panel { min-height: auto; }
+      .phone { height: 690px; }
+    }
+    @media (max-width: 500px) {
+      .shell { padding: 12px 8px 20px; }
+      .pilot-controls { gap: 4px; }
+      .connection-control { max-width: 118px; }
+      .phone { width: 100%; height: calc(100vh - 78px); min-height: 590px; border-width: 4px; border-radius: 22px; }
+      .details-panel { display: none; }
+      .workspace { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"></div><span class="brand-name">RouteLogic Velocity</span></div>
+      <div class="pilot-controls">
+        <button class="connection-control" id="connectionToggle" type="button" aria-pressed="true"><span class="connection-dot"></span><span id="connectionLabel">Connection on</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="phone-column">
+        <section class="phone" aria-label="One-tap Mark Delivered mobile prototype">
+          <div class="screen active" id="routeScreen">
+            <header class="app-header">
+              <p class="eyebrow">Today's route</p>
+              <div class="app-header-row">
+                <h1 class="app-title">North Loop</h1>
+                <div class="avatar" aria-label="Driver Diego">DA</div>
+              </div>
+            </header>
+            <div class="route-body">
+              <div class="route-summary">
+                <div class="summary-item"><strong id="completedCount">1</strong><span>Done</span></div>
+                <div class="summary-item"><strong id="remainingCount">4</strong><span>Left</span></div>
+                <div class="summary-item"><strong>18 mi</strong><span>Route</span></div>
+              </div>
+              <div class="stop-list" id="stopList"></div>
+            </div>
+            <div class="bottom-action">
+              <button class="primary-button" id="openStopButton" type="button">Open active stop</button>
+            </div>
+          </div>
+
+          <div class="screen" id="stopScreen">
+            <header class="app-header">
+              <p class="eyebrow">Active stop 2 of 5</p>
+              <div class="app-header-row"><h1 class="app-title">Delivery details</h1><div class="avatar" aria-label="Driver Diego">DA</div></div>
+            </header>
+            <main class="active-stop">
+              <button class="back-button" id="backToRoute" type="button">← Today's route</button>
+              <div class="stop-detail">
+                <p class="eyebrow" id="detailStopNumber">Stop 2</p>
+                <h2 id="detailStopName">Oak Street Market</h2>
+                <p class="stop-detail-address" id="detailStopAddress">1840 Oak Street</p>
+                <div class="stop-meta">
+                  <div class="meta-item"><span>Status</span><strong id="detailStatus">Pending</strong></div>
+                  <div class="meta-item"><span>Window</span><strong id="detailWindow">10:15–10:30</strong></div>
+                </div>
+              </div>
+              <div class="deliver-action-area">
+                <div class="status-callout" id="statusCallout" role="status"></div>
+                <button class="primary-button" id="markDeliveredButton" type="button">Mark Delivered</button>
+              </div>
+            </main>
+          </div>
+
+          <div class="screen" id="successScreen">
+            <header class="app-header">
+              <p class="eyebrow">Update complete</p>
+              <div class="app-header-row"><h1 class="app-title">Delivery recorded</h1><div class="avatar" aria-label="Driver Diego">DA</div></div>
+            </header>
+            <main class="confirm-body">
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h2>Delivered</h2>
+              <p class="confirm-stop" id="confirmStop">Oak Street Market · 1840 Oak Street</p>
+              <div class="status-card">
+                <div class="status-card-label"><span>Dispatch status</span><strong id="syncStatusText">Pending</strong></div>
+                <span class="status-pill" id="syncStatusPill">Pending</span>
+              </div>
+              <div class="confirm-actions">
+                <button class="secondary-button" id="syncButton" type="button">Sync update</button>
+                <button class="undo-button" id="undoButton" type="button">Undo delivery</button>
+                <button class="secondary-button" id="nextStopButton" type="button">Return to route</button>
+              </div>
+            </main>
+          </div>
+        </section>
+      </div>
+
+      <aside class="details-panel" aria-label="Prototype pilot metrics">
+        <p class="eyebrow">Pilot check</p>
+        <h2>One-tap outcome</h2>
+        <p class="details-intro">Prototype session for Diego. A local simulation records task time and sync state; it does not claim backend persistence.</p>
+        <div class="metric-grid">
+          <div class="metric"><span>Task time</span><strong id="taskTimeMetric">—</strong></div>
+          <div class="metric"><span>Target</span><strong>−50%</strong></div>
+          <div class="metric"><span>Current stop</span><strong id="currentStopMetric">2 / 5</strong></div>
+          <div class="metric"><span>Guardrail</span><strong>4.3</strong></div>
+        </div>
+        <div class="progress-track" aria-label="Pilot completion progress"><span id="progressBar"></span></div>
+        <div class="pilot-log">
+          <h3>Prototype events</h3>
+          <ul class="event-log" id="eventLog">
+            <li><strong>Ready</strong> · Active stop loaded</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const stops = [
+      { id: 1, name: "Central Pharmacy", address: "902 Main Street", window: "9:45–10:00", status: "delivered" },
+      { id: 2, name: "Oak Street Market", address: "1840 Oak Street", window: "10:15–10:30", status: "active" },
+      { id: 3, name: "Greenline Dental", address: "74 Greenline Avenue", window: "10:45–11:00", status: "pending" },
+      { id: 4, name: "Westside Books", address: "321 West 12th Street", window: "11:15–11:30", status: "pending" },
+      { id: 5, name: "Eastgate Office", address: "510 Eastgate Road", window: "11:45–12:00", status: "pending" }
+    ];
+
+    let activeStopId = 2;
+    let connectionOn = true;
+    let taskStart = null;
+    let syncTimer = null;
+    let duplicateGuard = false;
+
+    const routeScreen = document.querySelector("#routeScreen");
+    const stopScreen = document.querySelector("#stopScreen");
+    const successScreen = document.querySelector("#successScreen");
+    const stopList = document.querySelector("#stopList");
+    const connectionToggle = document.querySelector("#connectionToggle");
+
+    function showScreen(screen) {
+      [routeScreen, stopScreen, successScreen].forEach((item) => item.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function getActiveStop() {
+      return stops.find((stop) => stop.id === activeStopId);
+    }
+
+    function addEvent(text) {
+      const log = document.querySelector("#eventLog");
+      const item = document.createElement("li");
+      item.innerHTML = text;
+      log.prepend(item);
+      while (log.children.length > 5) log.lastElementChild.remove();
+    }
+
+    function updateProgress() {
+      const deliveredCount = stops.filter((stop) => stop.status === "delivered").length;
+      document.querySelector("#completedCount").textContent = deliveredCount;
+      document.querySelector("#remainingCount").textContent = stops.length - deliveredCount;
+      document.querySelector("#progressBar").style.width = `${(deliveredCount / stops.length) * 100}%`;
+      document.querySelector("#currentStopMetric").textContent = `${deliveredCount} / ${stops.length}`;
+    }
+
+    function renderStops() {
+      stopList.innerHTML = "";
+      stops.forEach((stop) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `stop-card${stop.id === activeStopId ? " active" : ""}${stop.status === "delivered" ? " delivered" : ""}`;
+        button.dataset.stopId = stop.id;
+        button.innerHTML = `
+          <span class="stop-number">${stop.status === "delivered" ? "✓" : stop.id}</span>
+          <span><span class="stop-name">${stop.name}</span><span class="stop-address">${stop.address}</span></span>
+          <span class="stop-status ${stop.status === "delivered" ? "delivered" : ""}">${stop.status === "delivered" ? "Delivered" : stop.id === activeStopId ? "Active" : "Next"}</span>`;
+        button.addEventListener("click", () => {
+          if (stop.status !== "delivered") {
+            activeStopId = stop.id;
+            renderStops();
+            document.querySelector("#openStopButton").disabled = false;
+          }
+        });
+        stopList.appendChild(button);
+      });
+      updateProgress();
+    }
+
+    function openActiveStop() {
+      const stop = getActiveStop();
+      if (!stop || stop.status === "delivered") {
+        document.querySelector("#openStopButton").disabled = true;
+        return;
+      }
+      taskStart = performance.now();
+      document.querySelector("#detailStopNumber").textContent = `Stop ${stop.id}`;
+      document.querySelector("#detailStopName").textContent = stop.name;
+      document.querySelector("#detailStopAddress").textContent = stop.address;
+      document.querySelector("#detailStatus").textContent = "Pending delivery";
+      document.querySelector("#detailWindow").textContent = stop.window;
+      document.querySelector("#statusCallout").className = "status-callout";
+      document.querySelector("#markDeliveredButton").disabled = false;
+      document.querySelector("#markDeliveredButton").textContent = "Mark Delivered";
+      duplicateGuard = false;
+      showScreen(stopScreen);
+      addEvent(`<strong>Active stop</strong> · ${stop.name} opened`);
+    }
+
+    function markDelivered() {
+      if (duplicateGuard) return;
+      const stop = getActiveStop();
+      if (!stop || stop.status === "delivered") return;
+      duplicateGuard = true;
+      stop.status = "delivered";
+      const elapsed = taskStart ? Math.max(1, Math.round(performance.now() - taskStart)) : 0;
+      document.querySelector("#taskTimeMetric").textContent = `${elapsed} ms`;
+      document.querySelector("#confirmStop").textContent = `${stop.name} · ${stop.address}`;
+
+      const synced = connectionOn;
+      setSyncState(synced ? "Synced" : "Pending");
+      renderStops();
+      showScreen(successScreen);
+      addEvent(`<strong>Delivered</strong> · ${stop.name} · ${elapsed} ms`);
+
+      if (synced) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => setSyncState("Synced"), 800);
+      }
+    }
+
+    function setSyncState(state) {
+      const text = document.querySelector("#syncStatusText");
+      const pill = document.querySelector("#syncStatusPill");
+      const syncButton = document.querySelector("#syncButton");
+      text.textContent = state;
+      pill.textContent = state;
+      pill.classList.toggle("synced", state === "Synced");
+      syncButton.disabled = state === "Synced";
+      syncButton.textContent = state === "Synced" ? "Synced" : "Sync update";
+    }
+
+    function syncUpdate() {
+      if (!connectionOn) {
+        setSyncState("Pending");
+        addEvent("<strong>Sync blocked</strong> · Connection is offline");
+        return;
+      }
+      setSyncState("Synced");
+      addEvent("<strong>Synced</strong> · Delivery update sent");
+    }
+
+    function undoDelivery() {
+      const stop = getActiveStop();
+      if (!stop) return;
+      stop.status = "active";
+      duplicateGuard = false;
+      renderStops();
+      document.querySelector("#taskTimeMetric").textContent = "—";
+      showScreen(stopScreen);
+      document.querySelector("#detailStatus").textContent = "Pending delivery";
+      document.querySelector("#statusCallout").textContent = "Delivery reverted. The stop is active again.";
+      document.querySelector("#statusCallout").className = "status-callout visible";
+      addEvent(`<strong>Undo</strong> · ${stop.name} returned to active`);
+    }
+
+    document.querySelector("#openStopButton").addEventListener("click", openActiveStop);
+    document.querySelector("#backToRoute").addEventListener("click", () => showScreen(routeScreen));
+    document.querySelector("#markDeliveredButton").addEventListener("click", markDelivered);
+    document.querySelector("#syncButton").addEventListener("click", syncUpdate);
+    document.querySelector("#undoButton").addEventListener("click", undoDelivery);
+    document.querySelector("#nextStopButton").addEventListener("click", () => showScreen(routeScreen));
+
+    connectionToggle.addEventListener("click", () => {
+      connectionOn = !connectionOn;
+      connectionToggle.classList.toggle("offline", !connectionOn);
+      connectionToggle.setAttribute("aria-pressed", String(connectionOn));
+      document.querySelector("#connectionLabel").textContent = connectionOn ? "Connection on" : "Connection off";
+      addEvent(connectionOn ? "<strong>Connection</strong> · Online" : "<strong>Connection</strong> · Offline");
+    });
+
+    renderStops();
+  </script>
+</body>
+</html>

@@ -39,4 +39,6 @@
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** One-tap “Mark Delivered” (new candidate, Value 5 / Effort 2) is the sole pilot feature because it directly targets Diego's three-screen task and the primary completion-time metric. Keep the four-week pilot focused; validate the effort with engineering.
 - **What I cut, and the “no” I’m protecting the scope from:** Cut B1, B2, B4, B6, B7 and B8 from this initiative. They focus on coordinator compliance, reporting, dashboards, route alerts or AI ETAs rather than Diego's delivery-completion friction. Defer these until the core driver task is faster and in-app completion improves.
-- **Prototype/roadmap screenshot link (paste into your deliverables):** [RouteLogic Velocity interactive roadmap](velocity-roadmap.html)
+- **Prototype/roadmap screenshot link (paste into your deliverables):** [One-tap Mark Delivered prototype](mark-delivered-prototype.html) · [RouteLogic Velocity interactive roadmap](velocity-roadmap.html)
+
+**Prototype link:** [Open the One-tap Mark Delivered prototype](mark-delivered-prototype.html)
