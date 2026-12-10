@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f1">
+  <title>RouteLogic Velocity Roadmap</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173a35;
+      --muted: #64736e;
+      --paper: #f3f6f1;
+      --surface: #ffffff;
+      --line: #d7e0da;
+      --green: #237258;
+      --green-pale: #e3f2e9;
+      --blue: #386e91;
+      --blue-pale: #e8f1f7;
+      --amber: #a45b11;
+      --amber-pale: #fff1d9;
+      --red: #a44746;
+      --red-pale: #fae9e7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button { font: inherit; }
+    .page { width: min(1440px, 100%); margin: 0 auto; padding: 38px clamp(18px, 4vw, 58px) 48px; }
+    .masthead { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 25px; }
+    .eyebrow, .lane-kicker, .card-id, .score-label { font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow { color: var(--green); margin: 0 0 8px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 49px); font-weight: 400; letter-spacing: 0; line-height: 1.04; margin-bottom: 10px; }
+    .subtitle { max-width: 650px; color: var(--muted); margin: 0; }
+    .team { min-width: 195px; padding: 12px 0 0 20px; border-left: 2px solid #d88b49; }
+    .team strong { display: block; font-size: 12px; margin-bottom: 3px; }
+    .team span { color: var(--muted); font-size: 13px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 21px; }
+    .toolbar p { color: var(--muted); font-size: 13px; margin: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: transparent;
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter:hover { border-color: var(--green); }
+    .filter[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .lane { min-width: 0; border-top: 3px solid var(--green); background: rgba(255,255,255,.55); }
+    .lane[data-lane="next"] { border-color: var(--blue); }
+    .lane[data-lane="later"] { border-color: #b9852d; }
+    .lane-head { padding: 14px 15px 12px; border-bottom: 1px solid var(--line); }
+    .lane-kicker { color: var(--green); margin: 0 0 3px; }
+    [data-lane="next"] .lane-kicker { color: var(--blue); }
+    [data-lane="later"] .lane-kicker { color: var(--amber); }
+    .lane-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .lane h2 { font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 400; margin: 0; }
+    .lane-timing { color: var(--muted); font-size: 11px; text-align: right; }
+    .lane-content { padding: 11px; display: grid; gap: 9px; }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 13px 13px 12px;
+      box-shadow: 0 2px 6px rgba(23,58,53,.035);
+    }
+    .feature-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .feature h3 { font-size: 14px; line-height: 1.3; margin: 0; }
+    .card-id { color: var(--muted); display: block; margin-bottom: 4px; font-size: 10px; }
+    .quadrant { flex: 0 0 auto; border-radius: 4px; padding: 3px 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .quadrant.quick-win { background: var(--green-pale); color: #15563d; }
+    .quadrant.fill-in { background: var(--blue-pale); color: #285a79; }
+    .quadrant.major-project { background: var(--amber-pale); color: #83470b; }
+    .quadrant.time-sinker { background: var(--red-pale); color: #853b39; }
+    .rationale { color: #435550; font-size: 12px; margin: 11px 0; }
+    .scores { border-top: 1px solid #edf1ed; padding-top: 8px; display: flex; gap: 15px; color: var(--muted); font-size: 10px; }
+    .scores b { color: var(--ink); font-size: 11px; margin-left: 3px; }
+    .cut-section { margin-top: 31px; border-top: 1px solid var(--line); padding-top: 21px; }
+    .cut-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-bottom: 12px; }
+    .cut-heading h2 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 400; margin: 0; }
+    .cut-heading p { color: var(--muted); font-size: 12px; margin: 0; }
+    .cut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .cut-card { padding: 11px 12px; border-left: 2px solid #c06c64; background: rgba(255,255,255,.58); }
+    .cut-card .feature-top { align-items: center; }
+    .cut-card .rationale { margin: 7px 0 0; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; border-top: 1px solid var(--line); margin-top: 23px; padding-top: 14px; }
+    .legend-label { color: var(--muted); font-size: 11px; font-weight: 700; margin-right: 2px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    .swatch { width: 9px; height: 9px; border-radius: 2px; }
+    .swatch.quick-win { background: var(--green); }
+    .swatch.fill-in { background: var(--blue); }
+    .swatch.major-project { background: #d49231; }
+    .swatch.time-sinker { background: #bd5b57; }
+    footer { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; font-size: 11px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 900px) {
+      .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lane[data-lane="later"] { grid-column: 1 / -1; }
+      .lane[data-lane="later"] .lane-content { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .page { padding-top: 25px; }
+      .masthead { display: block; }
+      .team { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; margin-top: 17px; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .lanes { grid-template-columns: 1fr; }
+      .lane[data-lane="later"] { grid-column: auto; }
+      .lane[data-lane="later"] .lane-content { grid-template-columns: 1fr; }
+      .cut-grid { grid-template-columns: 1fr; }
+      .cut-heading { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      body { background: white; }
+      .page { width: auto; padding: 0; }
+      .filters { display: none; }
+      .toolbar { padding: 10px 0; }
+      .lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lane[data-lane="later"] { grid-column: auto; }
+      .lane[data-lane="later"] .lane-content { grid-template-columns: 1fr; }
+      .feature, .cut-card { break-inside: avoid; box-shadow: none; }
+      .cut-section { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">RouteLogic Velocity / Product roadmap</p>
+        <h1>RouteLogic Velocity Roadmap</h1>
+        <p class="subtitle">A focused plan to remove frontline friction while keeping the wider platform dependable.</p>
+      </div>
+      <aside class="team" aria-label="Pilot team and scope">
+        <strong>PILOT / 4 WEEKS / 3 ACCOUNTS</strong>
+        <span>2 engineers + 1 designer + 1 CS lead</span>
+      </aside>
+    </header>
+
+    <section class="toolbar" aria-label="Roadmap filters">
+      <p id="visible-status" aria-live="polite">Showing all roadmap lanes</p>
+      <nav class="filters" aria-label="Filter roadmap by lane">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="now" aria-pressed="false">Now</button>
+        <button class="filter" type="button" data-filter="next" aria-pressed="false">Next</button>
+        <button class="filter" type="button" data-filter="later" aria-pressed="false">Later</button>
+        <button class="filter" type="button" data-filter="cut" aria-pressed="false">Cut list</button>
+      </nav>
+    </section>
+
+    <section class="lanes" aria-label="Roadmap lanes">
+      <section class="lane" data-lane="now" aria-labelledby="now-title">
+        <header class="lane-head">
+          <p class="lane-kicker">Now / Pilot</p>
+          <div class="lane-title-row"><h2 id="now-title">Prove the core</h2><span class="lane-timing">Weeks 1-4 / 3 accounts</span></div>
+        </header>
+        <div class="lane-content">
+          <article class="feature">
+            <div class="feature-top">
+              <div><span class="card-id">New candidate</span><h3>One-tap “Mark Delivered”</h3></div>
+              <span class="quadrant quick-win">Quick Win</span>
+            </div>
+            <p class="rationale">It directly targets the three-screen task and primary metric; validate the effort estimate with engineering.</p>
+            <div class="scores"><span>Value<b>5/5</b></span><span>Effort<b>2/5</b></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lane" data-lane="next" aria-labelledby="next-title">
+        <header class="lane-head">
+          <p class="lane-kicker">Next / GA Release</p>
+          <div class="lane-title-row"><h2 id="next-title">Extend the workflow</h2><span class="lane-timing">Weeks 5-8</span></div>
+        </header>
+        <div class="lane-content">
+          <article class="feature">
+            <div class="feature-top">
+              <div><span class="card-id">B3</span><h3>Shift Handoff Wizard</h3></div>
+              <span class="quadrant fill-in">Fill-In</span>
+            </div>
+            <p class="rationale">The reported time savings help coordinators, but do not move Diego's delivery-completion metric.</p>
+            <div class="scores"><span>Value<b>2/5</b></span><span>Effort<b>2/5</b></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lane" data-lane="later" aria-labelledby="later-title">
+        <header class="lane-head">
+          <p class="lane-kicker">Later / Backlog</p>
+          <div class="lane-title-row"><h2 id="later-title">Revisit after pilot</h2><span class="lane-timing">Unscheduled</span></div>
+        </header>
+        <div class="lane-content">
+          <article class="feature">
+            <div class="feature-top">
+              <div><span class="card-id">B5</span><h3>Step Progress Indicator</h3></div>
+              <span class="quadrant fill-in">Fill-In</span>
+            </div>
+            <p class="rationale">It is easy to build, but does not directly address Diego's delivery task.</p>
+            <div class="scores"><span>Value<b>1/5</b></span><span>Effort<b>1/5</b></span></div>
+          </article>
+          <article class="feature">
+            <div class="feature-top">
+              <div><span class="card-id">B9</span><h3>Compliance Audit Trail Export</h3></div>
+              <span class="quadrant fill-in">Fill-In</span>
+            </div>
+            <p class="rationale">Audit exports do not reduce the time to record a delivery.</p>
+            <div class="scores"><span>Value<b>1/5</b></span><span>Effort<b>2/5</b></span></div>
+          </article>
+          <article class="feature">
+            <div class="feature-top">
+              <div><span class="card-id">B10</span><h3>In-App Coordinator Training</h3></div>
+              <span class="quadrant fill-in">Fill-In</span>
+            </div>
+            <p class="rationale">It targets coordinator onboarding rather than Diego's delivery update.</p>
+            <div class="scores"><span>Value<b>1/5</b></span><span>Effort<b>2/5</b></span></div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="cut-section" data-cut-section aria-labelledby="cut-title">
+      <div class="cut-heading">
+        <h2 id="cut-title">Cut list</h2>
+        <p>Out of scope for Velocity's frontline pilot</p>
+      </div>
+      <div class="cut-grid">
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B1</span><h3>One-Click Compliance Checklist</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">It could reduce coordinator compliance time, but does not make Diego's delivery update faster.</p>
+        </article>
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B2</span><h3>Smart Daily Report Auto-Fill</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">Report automation is outside Diego's core task and adds AI work that is risky within the pilot.</p>
+        </article>
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B4</span><h3>Mobile-First Coordinator Dashboard</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">It simplifies coordinator workflows, not the driver's three-screen delivery update.</p>
+        </article>
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B6</span><h3>Driver Alert Notifications</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">It could help with route-change delays, but does not improve “Mark Delivered.”</p>
+        </article>
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B7</span><h3>Contextual AI ETA Display</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">Driver adoption is only 11%, and this does not solve Diego's stated problem.</p>
+        </article>
+        <article class="cut-card">
+          <div class="feature-top"><div><span class="card-id">B8</span><h3>Fleet Analytics Manager View</h3></div><span class="quadrant time-sinker">Time Sinker</span></div>
+          <p class="rationale">An executive dashboard has little connection to Diego's daily task or primary metric.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="legend" aria-label="Quadrant legend">
+      <span class="legend-label">Effort vs. value</span>
+      <span class="legend-item"><span class="swatch quick-win"></span>Quick Win</span>
+      <span class="legend-item"><span class="swatch major-project"></span>Major Project</span>
+      <span class="legend-item"><span class="swatch fill-in"></span>Fill-In</span>
+      <span class="legend-item"><span class="swatch time-sinker"></span>Time Sinker</span>
+    </section>
+
+    <footer><span>RouteLogic Velocity</span><span>Proposed roadmap / Pilot hypothesis, validate before commitment</span></footer>
+  </main>
+  <script>
+    const filters = document.querySelectorAll("[data-filter]");
+    const lanes = document.querySelectorAll("[data-lane]");
+    const cutSection = document.querySelector("[data-cut-section]");
+    const status = document.querySelector("#visible-status");
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+        lanes.forEach((lane) => { lane.hidden = selected !== "all" && selected !== lane.dataset.lane; });
+        cutSection.hidden = selected !== "all" && selected !== "cut";
+        status.textContent = selected === "all" ? "Showing all roadmap lanes" : `Showing ${selected === "cut" ? "cut list" : `${selected} lane`}`;
+      });
+    });
+  </script>
+</body>
+</html>
