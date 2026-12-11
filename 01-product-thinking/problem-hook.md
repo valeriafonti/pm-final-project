@@ -1,4 +1,4 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: RouteLogic 
 
 ## 1. Chosen scenario
 
