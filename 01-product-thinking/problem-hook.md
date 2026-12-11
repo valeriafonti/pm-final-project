@@ -34,14 +34,11 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Frontline usage is falling, the largest account is testing a simpler competitor, and renewal is at risk. |
+| Is the moment of misery systemic, or just an edge case? | It appears systemic: the three-screen completion issue is identified as a top frontline complaint, and the focus group reports that all seven drivers prioritize speed for core actions. |
+| Does the value proposition actually remove the obstacle? | Partly. Simplifying daily work addresses the broader complexity, but the value proposition should name drivers and explicitly promise a faster delivery update. |
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Finalized hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+Based on Diego's interview describing the three-screen delivery task and M3 data showing 88% driver adoption of Live Dispatch Board, 72% adoption of Route Optimizer, and 4.3/5 Core Dispatch CSAT, plus coordinators losing an average of 31 minutes daily to manual workarounds (a broader measure that does not directly track Diego's task), I believe that simplifying “Mark Delivered” for Diego, a delivery driver, will increase in-app delivery updates and reduce texting dispatch, as measured by a 50% reduction in median completion time. I will protect Driver Core Dispatch CSAT (at or above 4.3/5) and crash-free route completion, and will make a go/no-go decision after a 4-week pilot.
 
-## Link to full artifact
-
-_[link to your Problem Hook Builder export]_
